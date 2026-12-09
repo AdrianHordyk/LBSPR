@@ -41,5 +41,7 @@ An S4 class containing all parameters for the LBSPR model
 \item{\code{SPRatsize}}{A vector of cumulative SPR at length (currently only works for GTG model)}
 
 \item{\code{fitLog}}{A vector of error logs for each fit. 0 means everything is okay.}
+
+\item{\code{Select}}{Selectivities - gear, MLL, and realized (with discard mortality)}
 }}
 

@@ -147,6 +147,8 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
 	ngtg <- newngtg
   }
   B0 <- SSB0 <- NA # hack
+  Weight <- Walpha * LMids^Wbeta # weight-at-length
+  plegal2 <- rep(1, length(LMids)) # retention-at-length (no MLL)
   if (modType == "GTG") {
     # Linfs of the GTGs
     gtgLinfs <- seq(from=Linf-maxsd*SDLinf, to=Linf+maxsd*SDLinf, length=ngtg)
@@ -155,7 +157,6 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
     # Distribute Recruits across GTGS
     recP <- dnorm(gtgLinfs, Linf, sd=SDLinf) / sum(dnorm(gtgLinfs, Linf, sd=SDLinf))
 
-    Weight <- Walpha * LMids^Wbeta
     # Maturity and Fecundity for each GTG
     L50GTG <- L50/Linf * gtgLinfs # Maturity at same relative size
     L95GTG <- L95/Linf * gtgLinfs # Assumes maturity age-dependant
@@ -176,7 +177,6 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
     FKL <- FK * SelLen # F/K ratio for each length class
 
     # Minimum legal length
-    plegal2 <- rep(1, length(LMids))
     if (length(LB_pars@MLL)>0) {
       if (!is.finite((LB_pars@MLL))) stop("MLL slot is not finite", call.=FALSE)
       if (!is.finite((LB_pars@sdLegal))) stop("sdLegal slot is not finite", call.=FALSE)
@@ -244,7 +244,7 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
     RelRec <- max(0, (reca * EPRf-1)/(recb*EPRf))
     if (!is.finite(RelRec)) RelRec <- 0
     # RelRec/R0 - relative recruitment
-    YPR <- sum(NatLC  * Weight * SelLen2 * plegal2) * FM
+    YPR <- sum(NatLF * SelLen2a * plegal2 * Weight) * FM # retained catch
 
 
     Yield <- YPR * RelRec
@@ -292,7 +292,10 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
 
 	  Prob <- Prob * mat
 
+    if (length(LB_pars@MLL)>0 && verbose)
+      warning("MLL is ignored by the age-structured ('absel') model", call.=FALSE)
     SL <- 1/(1+exp(-log(19)*(LMids-SL50)/(SL95-SL50))) # Selectivity at length
+    SelLen2a <- SelLen2 <- SL
     # print(SL)
 
     Sx <- apply(t(Prob) * SL, 2, sum) # Selectivity at relative age
@@ -325,7 +328,7 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
 	  SSB <- sum(Ns * RelRec * rLens^Wbeta * Ma)
 
     # RelRec/R0 - relative recruitment
-    YPR <- sum(Nc  * LMids^FecB ) * FM
+    YPR <- sum(Nc * Weight) * FM
     Yield <- YPR * RelRec
 
 	# Simulated length data
