@@ -38,3 +38,4 @@ src/NLLgtg.o
 *.o
 
 .Rproj.user
+.positai

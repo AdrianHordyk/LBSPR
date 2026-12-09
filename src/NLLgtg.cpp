@@ -55,11 +55,13 @@ double LBSPR_NLLgtg(NumericVector starts, NumericVector LMids, NumericVector LBi
   FMpar = exp(starts(2)); // estimated F/M
   Delta = SL95 - SL50;
   FK=FMpar*MK; // F/K ratio
-  SelLen=1.0/(1.+exp(-log(19.)*(LBins-SL50)/Delta));
+  // selectivity evaluated at the class midpoints (LBins+0.5*By), consistent with MKMat
+  double By = LMids(nmid-1) - LMids(nmid-2);
+  SelLen=1.0/(1.+exp(-log(19.)*((LBins+0.5*By)-SL50)/Delta));
   SelLen2=1.0/(1.+exp(-log(19.)*(LMids-SL50)/Delta));
   for (g=0;g<ngtg;g++){
 	NPRFished(0,g)=recP(g);
-	ZKLMat(0,g)=FK*SelLen(0);
+	ZKLMat(0,g)=MKMat(0,g)+FK*SelLen(0);
 	for(i=1;i<nbin;i++){
 	  FKL(i)=FK*SelLen(i);
 	  ZKLMat(i,g)=MKMat(i,g)+FKL(i);

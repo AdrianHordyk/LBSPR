@@ -165,7 +165,8 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
     FecLengtg <- MatLengtg * LMids^FecB # Fecundity across GTGs
 
     # Selectivity - asymptotic only at this stage - by careful with knife-edge
-    SelLen <- 1.0/(1+exp(-log(19)*(LBins-(SL50+0.5*By))/ ((SL95+0.5*By)-(SL50+0.5*By))))
+    # evaluated at the class midpoints (LBins+0.5*By), consistent with MKL below
+    SelLen <- 1.0/(1+exp(-log(19)*((LBins+0.5*By)-SL50)/(SL95-SL50)))
 
     # Life-History Ratios
     MKL <- MK * (Linf/(LBins+0.5*By))^Mpow # M/K ratio for each length class
@@ -180,7 +181,7 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
       if (!is.finite((LB_pars@MLL))) stop("MLL slot is not finite", call.=FALSE)
       if (!is.finite((LB_pars@sdLegal))) stop("sdLegal slot is not finite", call.=FALSE)
       if (!is.finite((LB_pars@fDisc))) stop("fDisc slot is not finite", call.=FALSE)
-      plegal <- 1/(1+exp(-(LBins-LB_pars@MLL)/LB_pars@sdLegal))
+      plegal <- 1/(1+exp(-((LBins+0.5*By)-LB_pars@MLL)/LB_pars@sdLegal))
       plegal2 <- 1/(1+exp(-(LMids-LB_pars@MLL)/LB_pars@sdLegal))
       FKL <- FKL * (plegal + (1-plegal) * LB_pars@fDisc)
     }

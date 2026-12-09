@@ -1,3 +1,9 @@
+# LBSPR 0.2.0
+
+## Bug Fixes
+- GTG model: selectivity in the survival recursion is now evaluated at the length class midpoints, consistent with M/K. Previously selectivity was evaluated one class (`LBSPRsim()`) or half a class (`LBSPRfit()`) below the midpoint, which biased SPR upward as bin width increased. The minimum legal length retention curve in `LBSPRsim()` had the same offset and is also fixed. Thanks to Henning Winker for reporting this (#21)
+- GTG model: natural mortality is now included in the first length class when fitting
+
 # LBSPR 0.1.9
 
 ## Minor Changes
