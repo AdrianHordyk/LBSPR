@@ -28,7 +28,7 @@ plotMat <- function(LB_obj=NULL, size.axtex=12, size.title=14, size.leg=12, useS
   DF <- data.frame(Lens=Lens, Dat=LenMat, Line="Maturity")
   Dat <- Proportion <- Line <- SelDat <- Year <- NULL # hack to get past CRAN check
   mplot <- ggplot(DF, aes(x=Lens, y=Dat)) +
-    geom_line(aes(color="Maturity"), size=1.5) +
+    geom_line(aes(color="Maturity"), linewidth=1.5) +
 	scale_color_manual(values="black") +
     guides(color=guide_legend(title="")) +
 	xlab(XLab) +
@@ -71,7 +71,7 @@ plotMat <- function(LB_obj=NULL, size.axtex=12, size.title=14, size.leg=12, useS
       longSel <- gather(longSel, "Line", "Proportion", 2:3)
       longSel$Line <- factor(longSel$Line, levels=c('Selectivity', 'Maturity'), ordered=TRUE)
       mplot <- ggplot(longSel, aes(x=Lens, y=Proportion)) +
-        geom_line(aes(color=Line), size=1.5) +
+        geom_line(aes(color=Line), linewidth=1.5) +
         xlab(XLab) +
         ylab("Proportion") +
         guides(color=guide_legend(title="")) +
@@ -96,7 +96,7 @@ plotMat <- function(LB_obj=NULL, size.axtex=12, size.title=14, size.leg=12, useS
         mplot <-  mplot +
           guides(color=guide_legend(title="Est. Selectivity")) +
           scale_color_manual(values = c(cols, "black")) +
-          geom_line(aes(x=Lens, y=SelDat, color=Year), longSel, size=1)
+          geom_line(aes(x=Lens, y=SelDat, color=Year), longSel, linewidth=1)
       )
     }
   }

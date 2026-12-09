@@ -15,7 +15,7 @@ Depends:
 License: GPL-3
 Imports:
   dplyr,
-  ggplot2,
+  ggplot2 (>= 3.4.0),
   graphics,
   gridExtra,
   methods,

@@ -13,6 +13,7 @@
 - `new("LB_lengths", file=...)` now accepts a data frame, for example the output of `read.csv()`. Previously a data frame silently gave an empty object, and a matrix gave an error in R 4.2 or later. Year names from data frames and matrices are converted to numeric years in the same way as for files (#14, #15)
 - Length data files with non-numeric values now give an error that suggests checking `header` and, for files with a semicolon separator and decimal comma, adding `sep=";", dec=","`. Previously the error only asked about the header
 - `LB_lengths`, `LBSPRfit()`, `plotEsts()`, `plotMat()` and `plotSize()` no longer change the global `warn` option (they previously set it to 1)
+- `plotSize()`, `plotMat()`, `plotSim()` and `plotCurves()` use `linewidth` instead of the deprecated `size` for lines. Requires ggplot2 3.4.0 or later
 
 # LBSPR 0.1.9
 

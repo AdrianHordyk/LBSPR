@@ -135,7 +135,7 @@ plotSim <- function(LB_obj=NULL, type=c("all", "len.freq", "growth", "maturity.s
     } else YLab <- "Weight"
  }
 
- LaA.Plot1 <- ggplot(lendat, aes(x=Age, y=Length)) + geom_line(size=1.5) +
+ LaA.Plot1 <- ggplot(lendat, aes(x=Age, y=Length)) + geom_line(linewidth=1.5) +
    theme_bw() +
    guides(color=guide_legend(title="")) +
    theme(axis.text=element_text(size=size.axtex),
@@ -143,7 +143,7 @@ plotSim <- function(LB_obj=NULL, type=c("all", "len.freq", "growth", "maturity.s
 		legend.position="top", legend.text=element_text(size=size.leg)) +
    xlab(XLab) + ylab(YLab)
   if (inc.pts) LaA.Plot1 <-  LaA.Plot1 +  geom_point(data=matdat, aes(x=X, y=Y, colour=Reference), size=size.pt)
- WaA.Plot1 <- ggplot(lendat2, aes(x=Age, y=Weight)) + geom_line(size=1.5) +
+ WaA.Plot1 <- ggplot(lendat2, aes(x=Age, y=Weight)) + geom_line(linewidth=1.5) +
    theme_bw() +
    guides(color=guide_legend(title="")) +
    theme(axis.text=element_text(size=size.axtex),

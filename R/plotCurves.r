@@ -92,7 +92,7 @@ plotCurves <- function(LB_obj, X=c("FM", "SSB", "SPR"),
   if (X == "FM") xmax <- LB_obj@maxFM
   if (X != "FM") xmax <- 1 
   xmin <- 0 
-  Pout <- ggplot(dat, aes(x=get(X), y=value, color=key2)) + geom_line(size=1.5) +
+  Pout <- ggplot(dat, aes(x=get(X), y=value, color=key2)) + geom_line(linewidth=1.5) +
      theme_bw() +
      guides(color=guide_legend(title="")) +
      theme(axis.text=element_text(size=size.axtex),

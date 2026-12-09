@@ -68,7 +68,7 @@ plotSize <- function(LB_obj=NULL, size.axtex=12, size.title=14, Title=NULL,
     longDat2 <- gather(predlen, "Year", "PredLen")
     longDat2$LMids <- LMids
     bplot <- bplot +
-      geom_line(aes(x=longDat2$LMids, y=longDat2$PredLen), colour="black", size=1.25)
+      geom_line(aes(x=longDat2$LMids, y=longDat2$PredLen), colour="black", linewidth=1.25)
     fitLog <- LB_obj@fitLog
     ind <- which(fitLog > 0)
 
