@@ -1,36 +1,49 @@
-varSPR <- function(MLEs, varcov, LB_pars) {
-  var <- diag(varcov)
+varSPR <- function(MLEs, varcov, LB_pars, Control=list()) {
+  # Delta method: gradient of SPR with respect to the estimated (log-space)
+  # parameters, holding the other estimated parameters at their MLEs
   vars <- c("lSL50", "ldL", "lFM")
-  p1 <- 0
-  for (i in seq_along(MLEs)) p1 <- p1 + derivative(dSPR, x=MLEs[i], var=vars[i],
-    LB_pars=LB_pars)^2 * var[i]
-
-  p2 <- derivative(dSPR, x=MLEs[1], var=vars[1],  LB_pars=LB_pars) *
-    derivative(dSPR, x=MLEs[2], var=vars[2],  LB_pars=LB_pars) * varcov[1,2]
-
-  p3 <- derivative(dSPR, x=MLEs[1], var=vars[1],  LB_pars=LB_pars) *
-    derivative(dSPR, x=MLEs[3], var=vars[3],  LB_pars=LB_pars) * varcov[1,3]
-
-  p4 <- derivative(dSPR, x=MLEs[3], var=vars[3],  LB_pars=LB_pars) *
-    derivative(dSPR, x=MLEs[2], var=vars[2],  LB_pars=LB_pars) * varcov[3,2]
-  p1 + p2 + p3 + p4
+  grad <- sapply(seq_along(MLEs), function(i)
+    derivative(dSPR, x=MLEs[i], var=vars[i], MLEs=MLEs, LB_pars=LB_pars,
+               Control=Control))
+  as.numeric(t(grad) %*% varcov %*% grad)
 }
 
-dSPR <- function(x, LB_pars, var=c("lSL50", "ldL", "lFM"), Control=NULL) {
+dSPR <- function(x, LB_pars, MLEs, var=c("lSL50", "ldL", "lFM"), Control=list()) {
+  # SPR as a function of one estimated parameter, with the others at their MLEs.
+  # Parameterisation matches the fit: SL50 = Linf*exp(p1),
+  # SL95 = SL50 + Linf*exp(p2), F/M = exp(p3)
   lvar <- match.arg(var)
-  ex <- exp(x)
-  if (lvar == "lFM") myslot <- "FM"
-  if (lvar == "lSL50") {
-    myslot <- "SL50"
-	ex <- ex * LB_pars@Linf
-  }
-  if (lvar == "ldL") {
-    myslot <- "SL95"
-	ex <-  ex * LB_pars@Linf + LB_pars@L50
-  }
-  slot(LB_pars, myslot) <- ex
+  pars <- MLEs
+  pars[match(lvar, c("lSL50", "ldL", "lFM"))] <- x
+  LB_pars@SL50 <- LB_pars@Linf * exp(pars[1])
+  LB_pars@SL95 <- LB_pars@SL50 + LB_pars@Linf * exp(pars[2])
+  LB_pars@FM <- exp(pars[3])
   temp <- LBSPRsim_(LB_pars, Control=Control, verbose=FALSE, doCheck=FALSE)
   temp@SPR
+}
+
+# Approximate 95% confidence intervals for the estimated parameters.
+# F/M is estimated in log space and SPR is bounded by 0 and 1, so their
+# intervals are calculated on the log and logit scales respectively.
+calcCIs <- function(ests, vars, z=1.96) {
+  ests <- as.matrix(ests)
+  vars <- as.matrix(vars)
+  sds <- sqrt(vars)
+  lower <- ests - z * sds
+  upper <- ests + z * sds
+  # F/M: log scale
+  sdlog <- sds[,3] / ests[,3]
+  lower[,3] <- ests[,3] * exp(-z * sdlog)
+  upper[,3] <- ests[,3] * exp(z * sdlog)
+  # SPR: logit scale
+  spr <- ests[,4]
+  sdlogit <- sds[,4] / (spr * (1 - spr))
+  lower[,4] <- stats::plogis(stats::qlogis(spr) - z * sdlogit)
+  upper[,4] <- stats::plogis(stats::qlogis(spr) + z * sdlogit)
+  lower[!is.finite(lower)] <- NA
+  upper[!is.finite(upper)] <- NA
+  colnames(lower) <- colnames(upper) <- c("SL50", "SL95", "FM", "SPR")
+  list(lower=lower, upper=upper)
 }
 
 # From http://blog.quantitations.com/tutorial/2013/02/12/numerical-derivatives-in-r/

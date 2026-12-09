@@ -38,18 +38,9 @@ plotEsts <- function(LB_obj=NULL, pars=c("Sel", "FM", "SPR"), Lwd=2.5, ptCex=1.2
   smoothEsts$Years <- LB_obj@Years
 
   ## 95% CIs ##
-  CIlower <- rawEsts[,1:4] - 1.96 * sqrt(LB_obj@Vars)
-  CIupper <- rawEsts[,1:4] + 1.96 * sqrt(LB_obj@Vars)
-
-  # correct bounded parameters - dodgy I know!
-  CIlower[CIlower[,3]<0,3] <- 0
-  CIlower[CIlower[,4]<0,4] <- 0
-  CIupper[CIupper[,4]>1,4] <- 1
-
-  CIlower[!apply(CIlower, 2, is.finite)] <- NA
-  CIupper[!apply(CIupper, 2, is.finite)] <- NA
-  # CIlower[!is.finite(CIlower)] <- NA
-  # CIupper[!is.finite(CIupper)] <- NA
+  CIs <- calcCIs(rawEsts[,1:4], LB_obj@Vars)
+  CIlower <- as.data.frame(CIs$lower)
+  CIupper <- as.data.frame(CIs$upper)
 
   scol <- CIcol
 

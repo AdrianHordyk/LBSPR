@@ -745,17 +745,9 @@ shinyServer(function(input, output, clientData, session) {
 	  ncol=4, byrow=FALSE)
 
 	# 95% confidence intervals #
-	CIlower <- Results[,1:4] - 1.96 * sqrt(ModelFit@Vars)
-    CIupper <- Results[,1:4] + 1.96 * sqrt(ModelFit@Vars)
-	CIlower[!is.finite(CIlower)] <- 0
-	CIupper[!is.finite(CIupper)] <- 0
-	CIlower[CIlower <0 ] <- 0
-	CIupper[CIupper <0 ] <- 0
-
-    # correct bounded parameters - dodgy I know!
-    CIlower[CIlower[,3]<0,3] <- 0
-    CIupper[CIupper[,4]>1,4] <- 1
-    CIlower[CIlower[,4]<0,4] <- 0
+	CIs <- LBSPR:::calcCIs(Results, ModelFit@Vars)
+	CIlower <- CIs$lower
+	CIupper <- CIs$upper
 
 	CIlower <- round(CIlower,2)
 	CIupper <- round(CIupper,2)

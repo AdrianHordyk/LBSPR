@@ -183,10 +183,10 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
   vSL50 <- (exp(opt$par[1]) * LB_pars@Linf)^2 * varcov[1,1]
   vSL95 <- (LB_pars@Linf * exp(MLEs[2]))^2 * varcov[2,2] +
              (LB_pars@Linf * exp(MLEs[1]))^2 * varcov[1,1] +
-              LB_pars@Linf * exp(MLEs[2]) * LB_pars@Linf * exp(MLEs[1]) *
+              2 * LB_pars@Linf * exp(MLEs[2]) * LB_pars@Linf * exp(MLEs[1]) *
 			  varcov[1,2]
   vFM <- exp(opt$par[3])^2 * varcov[3,3]
-  vSPR <- varSPR(opt$par, varcov, LB_pars)
+  vSPR <- varSPR(opt$par, varcov, LB_pars, Control=Control)
   elog <- 0
   # Error Logs
   if (all(is.na(varcov)) | any(diag(varcov) < 0)) {

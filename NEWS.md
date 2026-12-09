@@ -6,6 +6,9 @@
 - `LBSPRfit()` now uses the `method` set in `Control` (default "BFGS"). Previously the default was ignored and all fits used Nelder-Mead. Estimates change only in the last decimal places. `method` is now documented as a `Control` option. Thanks to russorat for reporting this (#20)
 - Age-structured model (`modtype="absel"`): `LBSPRsim()` and `LBSPRfit()` failed with "object 'SelLen2a' not found" since the minimum legal length update in May 2022. The model now runs and fills the `Select` slot. `LBSPRsim()` warns that `MLL` is ignored by this model
 - Yield-per-recruit: the GTG model applied selectivity twice when calculating `YPR` and `Yield`. `YPR` is now the retained catch weight. The age-structured model now calculates `YPR` from weight-at-length (`Walpha`, `Wbeta`) instead of the fecundity exponent `FecB`. SPR estimates are unaffected
+- Variance of SL95: the delta-method calculation was missing the factor of 2 on the covariance term (found while answering #19)
+- Variance of SPR: the delta-method calculation in `LBSPRfit()` perturbed SL95 from `L50` instead of `SL50`, did not hold the selectivity width fixed when perturbing SL50, omitted the factor of 2 on the covariance terms, and always used the GTG model even when `modtype="absel"`. The standard error of SPR now agrees with Monte Carlo draws from the estimated covariance matrix (previously about 8% too high for the example data), and the calculation is about three times faster
+- Confidence intervals in `plotEsts()` and the Shiny app are now calculated on the log scale for F/M and the logit scale for SPR, instead of symmetric intervals truncated at 0 and 1
 
 # LBSPR 0.1.9
 
