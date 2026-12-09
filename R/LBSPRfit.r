@@ -18,6 +18,7 @@
 #'  \item{\code{P}}{Proportion of survival of initial cohort for maximum age for Age-Structured model. Default is 0.01}
 #'  \item{\code{Nage}}{Number of pseudo-age classes in the Age Structured model. Default is 101}
 #'  \item{\code{maxFM}}{Maximum value for F/M. Estimated values higher than this are trunctated to \code{maxFM}. Default is 4}
+#'  \item{\code{method}}{Optimization method passed to \code{optim}. Default is "BFGS"}
 #' }
 #' @return a object of class \code{'LB_obj'}
 #' @author A. Hordyk

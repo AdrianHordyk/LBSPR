@@ -90,7 +90,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	    if (!pen) usePen <- 0
 	    opt <- try(optim(Start, LBSPR_NLLgtg, LMids=LMids, LBins=LBins, LDat=LDat,
 	                     gtgLinfs=gtgLinfs, MKMat=MKMat,  MK=LB_pars@MK, Linf=LB_pars@Linf,
-	                     ngtg=ngtg, recP=recP,usePen=usePen, hessian=TRUE, method=Control$method),
+	                     ngtg=ngtg, recP=recP,usePen=usePen, hessian=TRUE, method=con$method),
 	               silent=TRUE)
 	    varcov <- try(solve(opt$hessian), silent=TRUE)
 	    if (inherits(varcov,"try-error")) class(opt) <- "try-error"
@@ -106,7 +106,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	      Start <- log(c(sSL50, sDel, sFM))
 	      opt <- try(optim(Start, LBSPR_NLLgtg, LMids=LMids, LBins=LBins, LDat=LDat,
 	                       gtgLinfs=gtgLinfs, MKMat=MKMat,  MK=LB_pars@MK, Linf=LB_pars@Linf,
-	                       ngtg=ngtg, recP=recP,usePen=usePen, hessian=TRUE, method=Control$method),
+	                       ngtg=ngtg, recP=recP,usePen=usePen, hessian=TRUE, method=con$method),
 	                 silent=TRUE)
 	      varcov <- try(solve(opt$hessian), silent=TRUE)
 	      if (inherits(varcov,"try-error")) class(opt) <- "try-error"
@@ -117,7 +117,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	    if (inherits(opt,"try-error")) { # optim crashed - try without hessian
 	      opt <- try(optim(Start, LBSPR_NLLgtg, LMids=LMids, LBins=LBins, LDat=LDat,
 	                       gtgLinfs=gtgLinfs, MKMat=MKMat,  MK=LB_pars@MK, Linf=LB_pars@Linf,
-	                       ngtg=ngtg, recP=recP,usePen=usePen, hessian=FALSE, method=Control$method))
+	                       ngtg=ngtg, recP=recP,usePen=usePen, hessian=FALSE, method=con$method))
 	      varcov <- matrix(NA, 3,3)
 	    }
 	    NLL <- opt$value
@@ -132,7 +132,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	    opt <- try(optim(Start, LBSPR_NLLabsel, x=x, P=P, LMids=LMids, LBins=LBins, LDat=LDat, MK=LB_pars@MK,
 	                     Linf=LB_pars@Linf, FecB=LB_pars@FecB, L50=LB_pars@L50, L95=LB_pars@L95, maxsd=maxsd,
 	                     CVLinf=LB_pars@CVLinf, Nage=Nage,
-	                     usePen=TRUE, hessian=TRUE, method=Control$method), silent=TRUE)
+	                     usePen=TRUE, hessian=TRUE, method=con$method), silent=TRUE)
 
 	    varcov <- try(solve(opt$hessian), silent=TRUE)
 	    if (inherits(varcov,"try-error")) class(opt) <- "try-error"
@@ -149,7 +149,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	      opt <- try(optim(Start, LBSPR_NLLabsel, x=x, P=P, LMids=LMids, LBins=LBins, LDat=LDat, MK=LB_pars@MK,
 	                       Linf=LB_pars@Linf, FecB=LB_pars@FecB, L50=LB_pars@L50, L95=LB_pars@L95, maxsd=maxsd,
 	                       CVLinf=LB_pars@CVLinf, Nage=Nage,
-	                       usePen=TRUE, hessian=TRUE, method=Control$method),
+	                       usePen=TRUE, hessian=TRUE, method=con$method),
 	                 silent=TRUE)
 	      varcov <- try(solve(opt$hessian), silent=TRUE)
 	      if (inherits(varcov, "try-error")) class(opt) <- "try-error"
@@ -161,7 +161,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	      opt <- try(optim(Start, LBSPR_NLLabsel, x=x, P=P, LMids=LMids, LBins=LBins, LDat=LDat, MK=LB_pars@MK,
 	                       Linf=LB_pars@Linf, FecB=LB_pars@FecB, L50=LB_pars@L50, L95=LB_pars@L95, maxsd=maxsd,
 	                       CVLinf=LB_pars@CVLinf, Nage=Nage,
-	                       usePen=TRUE, hessian=FALSE, method=Control$method), silent=TRUE)
+	                       usePen=TRUE, hessian=FALSE, method=con$method), silent=TRUE)
 	      varcov <- matrix(NA, 3,3)
 	    }
 	    NLL <- opt$value
@@ -170,7 +170,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 
   } else {
 	  opt <- optim(Start, LBSPRopt, LB_pars=LB_pars, LB_lengths=SingYear,
-	             Control=Control, pen=pen, hessian=TRUE, method=Control$method)
+	             Control=Control, pen=pen, hessian=TRUE, method=con$method)
 	  varcov <- solve(opt$hessian)
 	  NLL <- opt$value
   }
