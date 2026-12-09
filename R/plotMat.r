@@ -44,10 +44,8 @@ plotMat <- function(LB_obj=NULL, size.axtex=12, size.title=14, size.leg=12, useS
     if (length(LB_obj@Ests)>0 & (class(LB_obj@Years) != "numeric" & class(LB_obj@Years) != "integer")) {
       warning("Years must be numeric values", call. = FALSE)
 	  message("Attempting to convert to numeric values")
-	  options(warn=-1)
       LB_obj@Years <-  gsub("X", "", LB_obj@Years)
-	  LB_obj@Years <- as.numeric(LB_obj@Years)
-	  options(warn=1)
+	  LB_obj@Years <- suppressWarnings(as.numeric(LB_obj@Years))
       if (all(is.na(LB_obj@Years))) LB_obj@Years <- 1:length(LB_obj@Years)
     }
 

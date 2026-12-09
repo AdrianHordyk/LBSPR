@@ -51,10 +51,8 @@ LBSPRfit <- function(LB_pars=NULL, LB_lengths=NULL, yrs=NA, Control=list(), pen=
   if (class(LB_lengths@Years) != "numeric" & class(LB_lengths@Years) != "integer") {
     warning("Years must be numeric values", call. = FALSE)
 	message("Attempting to convert to numeric values")
-	options(warn=-1)
 	LB_lengths@Years <-  gsub("X", "", LB_lengths@Years)
-	LB_lengths@Years <- as.numeric(LB_lengths@Years)
-	options(warn=1)
+	LB_lengths@Years <- suppressWarnings(as.numeric(LB_lengths@Years))
     if (all(is.na(LB_lengths@Years))) LB_lengths@Years <- 1:length(LB_lengths@Years)
   }
 

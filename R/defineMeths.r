@@ -198,26 +198,26 @@ setClass("LB_lengths", representation(
 #' Function
 #'
 #' @param .Object class of object to be created
-#' @param file file path and name to CSV containing parameters. Alternatively it can be a matrix or vector of length data
+#' @param file file path and name to CSV containing the length data. Alternatively it can be a matrix, data frame or vector of length data
 #' @param LB_pars a object of class LB_pars
 #' @param dataType is the length data individual measurements (raw) or a length frequency (freq)?
 #' @param header is there a header?
 #' @param verbose display a message?
-#' @param ... optional additional arguments passed to read.csv
+#' @param ... optional additional arguments passed to read.csv, for example \code{sep=";", dec=","} for files that use a semicolon separator and decimal comma
 #' @return a object of class \code{'LB_lengths'}
 #' @author A. Hordyk
 #' @importFrom utils read.csv
 setMethod("initialize", "LB_lengths", function(.Object, file="none", LB_pars=NULL,
   dataType=c("raw", "freq"), header=FALSE, verbose=TRUE, ...) {
 
-  if (class(file)== "character") {
+  if (is.character(file)) {
     if(!file.exists(file)) {
       if (verbose) message("File not found. A blank LB_lengths object created")
 	  .Object@Elog <- 0
       return(.Object)
     }
 
-  if (class(LB_pars) != "LB_pars") stop("Must use a valid LB_pars object", call. = FALSE)
+  if (!inherits(LB_pars, "LB_pars")) stop("Must use a valid LB_pars object", call. = FALSE)
 	if (length(LB_pars@SL50) == 0) LB_pars@SL50 <- 1
 	if (length(LB_pars@SL95) == 0) LB_pars@SL95 <- 2
 	if (length(LB_pars@FM) == 0) LB_pars@FM <- 1
@@ -225,7 +225,7 @@ setMethod("initialize", "LB_lengths", function(.Object, file="none", LB_pars=NUL
     check_LB_pars(LB_pars)
     if (file != "none"  & file.exists(file)) {
       dat <- read.csv(file, header=header, stringsAsFactors=FALSE,check.names=FALSE, ...)
-	  if (any(apply(dat, 1, class) == "character")) stop("Text in data file. Do you have header?", call. = FALSE)
+	  checkNumeric(dat)
 	  # dat <- as.data.frame(dat)
 	  # remove NAs
 	  if (inherits(dat,"data.frame") | inherits(dat, "matrix")) {
@@ -235,7 +235,7 @@ setMethod("initialize", "LB_lengths", function(.Object, file="none", LB_pars=NUL
 		  dat <- dat[,!apply(chkNAs, 2, prod), drop=FALSE]
 		}
 	  }
-	  if (class(dat) == "numeric" | class(dat) == "integer") {
+	  if (is.numeric(dat)) {
   	    dat <- dat[!is.na(dat)]
 	  }
 
@@ -244,25 +244,12 @@ setMethod("initialize", "LB_lengths", function(.Object, file="none", LB_pars=NUL
         .Object@LMids <- LMids <- dat[,1]
         chk <- all(diff(LMids) == median(diff(LMids)))
         if (!chk) stop("Intervals in length mid-points (first column in data file) are not consistent. Perhaps use dataType='raw'?", call. = FALSE)
-        .Object@Years <- names(dat[2:ncol(dat)])
-		options(warn=-1)
-        .Object@Years <-  gsub("X", "", .Object@Years)
-		.Object@Years <-  gsub("V", "", .Object@Years)
-	    .Object@Years <- as.numeric(.Object@Years)
-		if (any(is.na(.Object@Years))) .Object@Years <- 1:length(.Object@Years)
-		if (.Object@Years[1] == 2) .Object@Years <- 1:length(.Object@Years)
-	    options(warn=1)
+        .Object@Years <- cleanYears(names(dat)[2:ncol(dat)])
         .Object@NYears <- ncol(dat) - 1
 	    .Object@LData <- as.matrix(dat[, 2:ncol(dat)])
       }
       if (dataType == "raw") {
-        .Object@Years <- names(dat[1:ncol(dat)])
-		options(warn=-1)
-        .Object@Years <-  gsub("X", "", .Object@Years)
-		.Object@Years <-  gsub("V", "", .Object@Years)
-	    .Object@Years <- as.numeric(.Object@Years)
-		if (.Object@Years[1] == 2) .Object@Years <- 1:length(.Object@Years)
-	    options(warn=1)
+        .Object@Years <- cleanYears(names(dat)[1:ncol(dat)])
         .Object@NYears <- ncol(dat)
     	if (length(LB_pars@BinMax) < 1) {
           if (verbose) message("Length bin parameters (BinMax) must be set for raw data. Using defaults")
@@ -315,20 +302,21 @@ setMethod("initialize", "LB_lengths", function(.Object, file="none", LB_pars=NUL
       message(file, " loaded")
     }
   }
-  if(inherits(file,"matrix") | inherits(file,"numeric") | inherits(file,"integer")) {
+  if(inherits(file,"matrix") | inherits(file,"data.frame") | inherits(file,"numeric") | inherits(file,"integer")) {
     dat <- file
 	dat <- as.data.frame(dat)
+	checkNumeric(dat)
     dataType <- match.arg(dataType)
     if (dataType == "freq") {
       .Object@LMids <- LMids <- dat[,1]
       chk <- all(diff(LMids) == median(diff(LMids)),na.rm=TRUE)
       if (!chk) stop("Intervals in length mid-points (first column in data file) are not consistent. Perhaps use dataType='raw'?", call. = FALSE)
-      .Object@Years <- names(dat[2:ncol(dat)])
+      .Object@Years <- cleanYears(names(dat)[2:ncol(dat)])
       .Object@NYears <- ncol(dat) - 1
 	  .Object@LData <- as.matrix(dat[, 2:ncol(dat)])
     }
     if (dataType == "raw") {
-      .Object@Years <- names(dat[1:ncol(dat)])
+      .Object@Years <- cleanYears(names(dat)[1:ncol(dat)])
       .Object@NYears <- ncol(dat)
 	  if (length(LB_pars@BinMax) < 1) {
         if (verbose) message("Length bin parameters (BinMax) must be set for raw data. Using defaults")

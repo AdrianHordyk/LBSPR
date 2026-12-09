@@ -60,3 +60,22 @@ derivative <- function(f, x, ..., order = 1, delta = 0.0001, sig = 6) {
     }
     return(signif(vals[order + 1, 1], sig))
 }
+
+# Convert column names of length data to numeric years. Falls back to 1:n when
+# the names are not numeric (e.g. default V1, V2 names)
+cleanYears <- function(x) {
+  yrs <- suppressWarnings(as.numeric(gsub("X|V", "", x)))
+  if (length(yrs) < 1 || any(is.na(yrs)) || yrs[1] == 2) yrs <- seq_along(x)
+  yrs
+}
+
+# Stop with an informative message if the length data are not all numeric
+checkNumeric <- function(dat) {
+  dat <- as.data.frame(dat)
+  ok <- vapply(dat, function(x) is.numeric(x) || all(is.na(x)), logical(1))
+  if (!all(ok))
+    stop("Non-numeric values in the length data. Check the 'header' argument. ",
+         "For files that use a semicolon separator and decimal comma, ",
+         "add sep=\";\", dec=\",\"", call. = FALSE)
+  invisible(TRUE)
+}

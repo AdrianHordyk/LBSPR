@@ -17,7 +17,7 @@
 \arguments{
 \item{.Object}{class of object to be created}
 
-\item{file}{file path and name to CSV containing parameters. Alternatively it can be a matrix or vector of length data}
+\item{file}{file path and name to CSV containing the length data. Alternatively it can be a matrix, data frame or vector of length data}
 
 \item{LB_pars}{a object of class LB_pars}
 
@@ -27,7 +27,7 @@
 
 \item{verbose}{display a message?}
 
-\item{...}{optional additional arguments passed to read.csv}
+\item{...}{optional additional arguments passed to read.csv, for example \code{sep=";", dec=","} for files that use a semicolon separator and decimal comma}
 }
 \value{
 a object of class \code{'LB_lengths'}
