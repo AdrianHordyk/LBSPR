@@ -197,6 +197,11 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
   if (LB_pars@SL50/LB_pars@Linf > 0.85) elog <- 2
   if (LB_pars@FM > 5) elog <- 3
   if (LB_pars@SL50/LB_pars@Linf > 0.85 & LB_pars@FM > 5) elog <- 4
+  if (is.null(opt$convergence) || opt$convergence != 0) {
+    msg <- if (is.null(opt$message)) "" else paste0(" (", opt$message, ")")
+    warning("The optimizer did not converge", msg, ". Estimates may be unreliable", call. = FALSE)
+    elog <- 5
+  }
 
   runMod <- LBSPRsim_(LB_pars, Control=Control, verbose=FALSE, doCheck=FALSE)
 

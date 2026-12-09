@@ -9,6 +9,7 @@
 - Variance of SL95: the delta-method calculation was missing the factor of 2 on the covariance term (found while answering #19)
 - Variance of SPR: the delta-method calculation in `LBSPRfit()` perturbed SL95 from `L50` instead of `SL50`, did not hold the selectivity width fixed when perturbing SL50, omitted the factor of 2 on the covariance terms, and always used the GTG model even when `modtype="absel"`. The standard error of SPR now agrees with Monte Carlo draws from the estimated covariance matrix (previously about 8% too high for the example data), and the calculation is about three times faster
 - Confidence intervals in `plotEsts()` and the Shiny app are now calculated on the log scale for F/M and the logit scale for SPR, instead of symmetric intervals truncated at 0 and 1
+- `LBSPRfit()` now checks the optimizer's convergence code. A fit that did not converge gives a warning and `fitLog` code 5, which `plotSize()` and the Shiny app report. Code 1 (Hessian not positive definite) was labelled as "did not converge" in `plotSize()` and the Shiny app and is now labelled correctly. The `fitLog` codes are now documented in `LBSPRfit()` and `LB_obj` (#18)
 
 # LBSPR 0.1.9
 

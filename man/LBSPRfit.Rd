@@ -33,7 +33,7 @@ LBSPRfit(
 \item{...}{additional parameters to pass to \code{FilterSmooth}}
 }
 \value{
-a object of class \code{'LB_obj'}
+a object of class \code{'LB_obj'}. Check the \code{fitLog} slot for problems with each fit: 0: fit is okay; 1: Hessian not positive definite, so variances are unreliable; 2: estimated SL50 is more than 0.85 Linf; 3: estimated F/M is greater than 5; 4: both 2 and 3; 5: the optimizer did not converge
 }
 \description{
 A function that fits the LBSPR model to length data

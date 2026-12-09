@@ -76,12 +76,13 @@ plotSize <- function(LB_obj=NULL, size.axtex=12, size.title=14, Title=NULL,
 
     if (inc.text) {
       if (length(ind) > 0) {
-        # Didn't converge
+        # Hessian not positive definite
         yrs <- unique(longDat$Year)[which(fitLog == 1)]
         if (length(yrs) > 0) {
           text_dat <- data.frame(Year=factor(yrs, levels=levels(longDat$Year)),
                                  LMids=longDat$LMids[0.5*length(longDat$LMids)],
-                                 LBSPR_len=0.99 * max(longDat$LBSPR_len), lab="Model didn't converge")
+                                 LBSPR_len=0.99 * max(longDat$LBSPR_len), lab="Hessian not positive definite:
+ variances unreliable")
           bplot <- bplot + geom_text(data=text_dat, aes(label=lab), size=warn.size)
         }
         # High Selectivity
@@ -109,6 +110,15 @@ plotSize <- function(LB_obj=NULL, size.axtex=12, size.title=14, Title=NULL,
                                  LMids=longDat$LMids[0.1*length(longDat$LMids)],
                                  LBSPR_len=0.99 * max(longDat$LBSPR_len),
                                  lab="Estimated selectivity\n and F/M may be unrealistically high")
+          bplot <- bplot + geom_text(data=text_dat, aes(label=lab), size=warn.size)
+        }
+        # Optimizer did not converge
+        yrs <- unique(longDat$Year)[which(fitLog == 5)]
+        if (length(yrs) > 0) {
+          text_dat <- data.frame(Year=factor(yrs, levels=levels(longDat$Year)),
+                                 LMids=longDat$LMids[0.5*length(longDat$LMids)],
+                                 LBSPR_len=0.99 * max(longDat$LBSPR_len),
+                                 lab="Optimizer did not converge")
           bplot <- bplot + geom_text(data=text_dat, aes(label=lab), size=warn.size)
         }
       }

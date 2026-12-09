@@ -784,10 +784,11 @@ shinyServer(function(input, output, clientData, session) {
 	if (any(fitLog > 0)) {
 	  DF$Note <- rep("", nrow(DF))
 	  ind <- which(names(DF) == "Note")
-	  DF[which(fitLog == 1),ind] <- "Model did not converge"
+	  DF[which(fitLog == 1),ind] <- "Hessian not positive definite: variances unreliable"
 	  DF[which(fitLog == 2),ind] <- "Estimated selectivity may be unrealistically high"
 	  DF[which(fitLog == 3),ind] <- "Estimated F/M may be unrealistically high"
 	  DF[which(fitLog == 4),ind] <- "Estimated selectivity and F/M may be unrealistically high"
+	  DF[which(fitLog == 5),ind] <- "Optimizer did not converge"
     }
 	DF
   })
