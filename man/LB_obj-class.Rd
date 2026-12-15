@@ -36,7 +36,7 @@ An S4 class containing all parameters for the LBSPR model
 
 \item{\code{NLL}}{A numeric NLL values}
 
-\item{\code{maxFM}}{A numeric of maximum estimated F/M value (note this is apical F)}
+\item{\code{maxFM}}{Maximum F/M used for the yield and SPR curves (note this is apical F)}
 
 \item{\code{SPRatsize}}{A vector of cumulative SPR at length (currently only works for GTG model)}
 

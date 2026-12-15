@@ -13,15 +13,17 @@ plotTarg(
   targtext = TRUE,
   size.axtex = 12,
   size.title = 14,
-  scales = c("fixed", "free_x", "free_y", "free")
+  scales = c("fixed", "free_x", "free_y", "free"),
+  Control = NULL
 )
 }
 \arguments{
-\item{LB_pars}{an object of class \code{'LB_pars'} that contains the life history and fishing information}
+\item{LB_pars}{an object of class \code{'LB_pars'} that contains the life history and fishing information.
+\code{SL50} and \code{SL95} can be a single value, one value for each year in \code{yr}, or one value for each year in \code{LB_lengths}}
 
 \item{LB_lengths}{an object of class \code{'LB_lengths'} that contains the observed size data}
 
-\item{yr}{index for sampled length data (defaults to 1)}
+\item{yr}{index for sampled length data (defaults to 1). Multiple years are okay}
 
 \item{Cols}{optional character vector of colours for the plot}
 
@@ -36,6 +38,9 @@ plotTarg(
 \item{scales}{argument to ggplot2 function. Are scales shared across all facets
 (the default, "fixed"), or do they vary across rows ("free_x"), columns ("free_y"),
 or both rows and columns ("free")}
+
+\item{Control}{a list of control options for the LBSPR model, for example \code{list(modtype="absel")}. See \code{\link{LBSPRsim}}.
+If not supplied, the options stored in \code{LB_pars} are used if it is an \code{LB_obj} object, otherwise the defaults}
 }
 \value{
 a ggplot object

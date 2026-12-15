@@ -65,7 +65,8 @@ double LBSPR_NLLabsel(NumericVector starts, NumericVector x, double P,  NumericV
   }
 
   for (int age=0; age<Nage; age++) {
-    for (int L=0; L<(Nlen-1); L++) {
+    if (EL(age) <= 0.25 * Linf) continue; // same as LBSPRsim_
+    for (int L=0; L<Nlen; L++) {
       if (fabs((LMids(L) - EL(age))/SDL(age)) >= maxsd)  Prob(age, L) = 0;
     }
   }
@@ -81,10 +82,10 @@ double LBSPR_NLLabsel(NumericVector starts, NumericVector x, double P,  NumericV
     Sx(age) = sum(Prob(age,_) * SL);
     MSX(age) = sum(Sx)/(age+1);
     Ns(age) = pow((1-rLens(age)), (MK+(MK*FMpar)*MSX(age)));
-    for (int L=0; L<(Nlen-1); L++) Cx(age, L) = Prob(age, L) * SL(L);
+    for (int L=0; L<Nlen; L++) Cx(age, L) = Prob(age, L) * SL(L);
   }
 
-  for (int L=0; L<(Nlen-1); L++) {
+  for (int L=0; L<Nlen; L++) {
     Nc(L) = sum(Cx(_,L) * Ns);
   }
 

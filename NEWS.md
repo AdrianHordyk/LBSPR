@@ -8,6 +8,13 @@
 - Yield-per-recruit: the GTG model applied selectivity twice when calculating `YPR` and `Yield`. `YPR` is now the retained catch weight. The age-structured model now calculates `YPR` from weight-at-length (`Walpha`, `Wbeta`) instead of the fecundity exponent `FecB`. SPR estimates are unaffected
 - `calcCurves()`, `plotCurves()` and the yield curves in `plotSim()` now use the same model settings as the simulation or fit. Previously they always used the GTG model with default settings, so the curves were wrong for the age-structured model (`modtype="absel"`). The settings are stored in a new `Control` slot in `LB_obj`
 - `LBSPRfit()` now stores the length bins of the data (`BinMin`, `BinMax`, `BinWidth`) in the returned object, so curves from a fitted model use the same bins as the fit. Previously the curves used default bins and could differ from those of an equivalent `LBSPRsim()`
+- `plotTarg()` always plotted the first year of length data, regardless of `yr`, and labelled a single year as 1. It now plots and labels the selected years. `SL50` and `SL95` can be a single value, or one value for each year
+- `plotTarg()` has a new `Control` argument. Previously the target size composition was always from the GTG model with default settings
+- `plotSim()` scaled the catch incorrectly relative to the unfished population. The fished catch was almost invisible when `BinMin` was greater than 0, and somewhat too high or low otherwise
+- `calcCurves()` now uses the last year, with a message, if the object has estimates for more than one year. Previously the selectivity values of all years were mixed together
+- `LBSPRfit()`: the length classes added below the smallest bin in the data were misaligned if the bins did not start at a multiple of the bin width, which slightly biased the estimates
+- `LBSPRfit()`: the number of growth-type-groups is now increased for narrow length bins, as it already was in `LBSPRsim()`
+- `LBSPRfit()` with `modtype="absel"`: the largest length class was ignored when fitting, and `pen=FALSE` had no effect
 - Variance of SL95: the delta-method calculation was missing the factor of 2 on the covariance term (found while answering #19)
 - Variance of SPR: the delta-method calculation in `LBSPRfit()` perturbed SL95 from `L50` instead of `SL50`, did not hold the selectivity width fixed when perturbing SL50, omitted the factor of 2 on the covariance terms, and always used the GTG model even when `modtype="absel"`. The standard error of SPR now agrees with Monte Carlo draws from the estimated covariance matrix (previously about 8% too high for the example data), and the calculation is about three times faster
 - Confidence intervals in `plotEsts()` and the Shiny app are now calculated on the log scale for F/M and the logit scale for SPR, instead of symmetric intervals truncated at 0 and 1
@@ -19,6 +26,7 @@
 
 ## Minor Changes
 - Class checks use `inherits()`, `is.numeric()` and `is.character()` instead of comparing `class()` to a string, which fails for objects with more than one class
+- Corrected the description of the `maxFM` control option. It sets the range of the yield and SPR curves and does not limit the estimates of F/M
 - Added a testthat test suite
 
 # LBSPR 0.1.9

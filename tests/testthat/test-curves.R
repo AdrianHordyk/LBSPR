@@ -34,3 +34,14 @@ test_that("curves work for LB_pars and objects without a Control slot", {
   expect_false(methods::.hasSlot(sim, "Control"))
   expect_equal(calcCurves(sim), expected)
 })
+
+test_that("curves use the last year of a multi-year fit", {
+  p <- make_pars()
+  fit <- LBSPRfit(p, read_lengths(p), verbose = FALSE)
+  last <- fit
+  n <- length(fit@SL50)
+  last@SL50 <- fit@SL50[n]
+  last@SL95 <- fit@SL95[n]
+  expect_message(cc <- calcCurves(fit), "last")
+  expect_equal(cc, calcCurves(last))
+})

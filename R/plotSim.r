@@ -57,9 +57,13 @@ plotSim <- function(LB_obj=NULL, type=c("all", "len.freq", "growth", "maturity.s
     relativePop <- PopF / (PopF[1]/PopUF[1]) * (LB_obj@RelRec/LB_obj@R0)
     PopSizeDat[,"PopF"] <- relativePop
 
-    ind <- which(PopSizeDat[,"VulnUF"] > 0)[1]
-    relativeCatch <- pLCatch / (pLCatch[ind]/PopSizeDat[,"VulnUF"][ind]) * (LB_obj@RelRec/LB_obj@R0)
-    pLCatch <- relativeCatch
+    # scale the catch relative to the unfished vulnerable population. Fished
+    # numbers relative to unfished are the same for the population and the
+    # vulnerable population in each length class
+    relN <- relativePop / PopUF
+    relN[!is.finite(relN)] <- 0
+    ind <- match(round(LMids,2), round(PopSizeDat[,"LMids"],2))
+    pLCatch <- pLCatch / sum(pLCatch) * sum((PopSizeDat[,"VulnUF"] * relN)[ind])
   }
 
   if (lf.type == "catch") {

@@ -18,7 +18,8 @@ for relative Yield, YPR, SPR, SSB, and Recruitment at different values of F/M
 }
 \details{
 The curves are calculated with the control options (for example \code{modtype}) stored in the \code{LB_obj}
-object. Default options are used for \code{LB_pars} objects.
+object. Default options are used for \code{LB_pars} objects. If the object contains
+estimates for more than one year, the curves are calculated for the last year.
 }
 \author{
 A. Hordyk

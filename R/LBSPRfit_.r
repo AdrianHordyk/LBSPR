@@ -16,7 +16,7 @@
 #'  \item{\code{ngtg}}{Number of groups for the GTG model. Default is 13}
 #'  \item{\code{P}}{Proportion of survival of initial cohort for maximum age for Age-Structured model. Default is 0.01}
 #'  \item{\code{Nage}}{Number of pseudo-age classes in the Age Structured model. Default is 101}
-#'  \item{\code{maxFM}}{Maximum value for F/M. Estimated values higher than this are trunctated to \code{maxFM}. Default is 4}
+#'  \item{\code{maxFM}}{Maximum value of F/M used when calculating and plotting the yield and SPR curves. Estimates of F/M are not limited to this value. Default is 4}
 #' }
 #' @return a object of class \code{'LB_obj'}
 #' @author A. Hordyk
@@ -67,8 +67,8 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
     LBins <- seq(from=LMids[1]-0.5*By, by=By, length.out=length(SingYear@LMids)+1)
 	  LDat <- SingYear@LData
 	  if (LBins[1] !=0 & (LBins[1] -By) > 0) {
-	    fstBins <- seq(from=0, by=By, to=LBins[1]-By)
-	    fstMids <- seq(from=0.5*By, by=By, to=LMids[1]-By)
+	    fstBins <- rev(seq(from=LBins[1]-By, to=0, by=-By)) # same bins as LBSPRsim_
+	    fstMids <- fstBins + 0.5*By
 	    ZeroDat <- rep(0, length(fstMids))
 	    LMids <- c(fstMids, LMids)
 	    LBins <- c(fstBins, LBins)
@@ -76,6 +76,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	  }
 	  if (modType=="GTG") {
 	    SDLinf <- LB_pars@CVLinf * LB_pars@Linf
+	    ngtg <- max(ngtg, ceiling((2*maxsd*SDLinf + 1)/By)) # same as LBSPRsim_
 	    gtgLinfs <- seq(from= LB_pars@Linf-maxsd*SDLinf, to= LB_pars@Linf+maxsd*SDLinf, length=ngtg)
 
       ## Variable MK at length if allometric exponent of M-length relationship (Mpow) >0:
@@ -132,7 +133,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	    opt <- try(optim(Start, LBSPR_NLLabsel, x=x, P=P, LMids=LMids, LBins=LBins, LDat=LDat, MK=LB_pars@MK,
 	                     Linf=LB_pars@Linf, FecB=LB_pars@FecB, L50=LB_pars@L50, L95=LB_pars@L95, maxsd=maxsd,
 	                     CVLinf=LB_pars@CVLinf, Nage=Nage,
-	                     usePen=TRUE, hessian=TRUE, method=con$method), silent=TRUE)
+	                     usePen=usePen, hessian=TRUE, method=con$method), silent=TRUE)
 
 	    varcov <- try(solve(opt$hessian), silent=TRUE)
 	    if (inherits(varcov,"try-error")) class(opt) <- "try-error"
@@ -149,7 +150,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	      opt <- try(optim(Start, LBSPR_NLLabsel, x=x, P=P, LMids=LMids, LBins=LBins, LDat=LDat, MK=LB_pars@MK,
 	                       Linf=LB_pars@Linf, FecB=LB_pars@FecB, L50=LB_pars@L50, L95=LB_pars@L95, maxsd=maxsd,
 	                       CVLinf=LB_pars@CVLinf, Nage=Nage,
-	                       usePen=TRUE, hessian=TRUE, method=con$method),
+	                       usePen=usePen, hessian=TRUE, method=con$method),
 	                 silent=TRUE)
 	      varcov <- try(solve(opt$hessian), silent=TRUE)
 	      if (inherits(varcov, "try-error")) class(opt) <- "try-error"
@@ -161,7 +162,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	      opt <- try(optim(Start, LBSPR_NLLabsel, x=x, P=P, LMids=LMids, LBins=LBins, LDat=LDat, MK=LB_pars@MK,
 	                       Linf=LB_pars@Linf, FecB=LB_pars@FecB, L50=LB_pars@L50, L95=LB_pars@L95, maxsd=maxsd,
 	                       CVLinf=LB_pars@CVLinf, Nage=Nage,
-	                       usePen=TRUE, hessian=FALSE, method=con$method), silent=TRUE)
+	                       usePen=usePen, hessian=FALSE, method=con$method), silent=TRUE)
 	      varcov <- matrix(NA, 3,3)
 	    }
 	    NLL <- opt$value

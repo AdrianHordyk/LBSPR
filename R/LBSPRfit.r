@@ -17,7 +17,7 @@
 #'  \item{\code{ngtg}}{Number of groups for the GTG model. Default is 13}
 #'  \item{\code{P}}{Proportion of survival of initial cohort for maximum age for Age-Structured model. Default is 0.01}
 #'  \item{\code{Nage}}{Number of pseudo-age classes in the Age Structured model. Default is 101}
-#'  \item{\code{maxFM}}{Maximum value for F/M. Estimated values higher than this are trunctated to \code{maxFM}. Default is 4}
+#'  \item{\code{maxFM}}{Maximum value of F/M used when calculating and plotting the yield and SPR curves. Estimates of F/M are not limited to this value. Default is 4}
 #'  \item{\code{method}}{Optimization method passed to \code{optim}. Default is "BFGS"}
 #' }
 #' @return a object of class \code{'LB_obj'}. Check the \code{fitLog} slot for problems with each fit: 0: fit is okay; 1: Hessian not positive definite, so variances are unreliable; 2: estimated SL50 is more than 0.85 Linf; 3: estimated F/M is greater than 5; 4: both 2 and 3; 5: the optimizer did not converge

@@ -35,3 +35,38 @@ test_that("BFGS and Nelder-Mead give the same estimates (#20)", {
   f2 <- LBSPRfit(p, len, Control = list(method = "Nelder-Mead"), verbose = FALSE)
   expect_equal(f1@SPR, f2@SPR, tolerance = 0.02)
 })
+
+test_that("known parameters are recovered for different length bins", {
+  bins <- list(c(5, 0, 130), c(5, 32, 132), c(1, 0, 130), c(5, 0, 100))
+  for (mod in c("GTG", "absel")) {
+    for (b in bins) {
+      con <- list(modtype = mod)
+      p <- make_pars(SL50 = 50, SL95 = 60, FM = 1.5,
+                     BinWidth = b[1], BinMin = b[2], BinMax = b[3])
+      sim <- LBSPRsim(p, Control = con, verbose = FALSE)
+      len <- new("LB_lengths", verbose = FALSE)
+      len@LMids <- sim@LMids
+      len@LData <- sim@pLCatch * 5000
+      len@Years <- 1
+      len@NYears <- 1
+      fit <- LBSPRfit(make_pars(), len, Control = con, verbose = FALSE)
+      lab <- paste(mod, paste(b, collapse = " "))
+      expect_equal(c(fit@SL50, fit@SL95, fit@FM), c(50, 60, 1.5),
+                   tolerance = 5e-4, info = lab)
+      expect_equal(fit@SPR, sim@SPR, tolerance = 2e-3, info = lab)
+    }
+  }
+})
+
+test_that("pen is used by both models", {
+  p <- make_pars()
+  len <- read_lengths(p, "LFreq_SingYr.csv")
+  # data with only large fish, so that the penalty on SL50 has an effect
+  len@LData[len@LMids < 85, ] <- 0
+  for (mod in c("GTG", "absel")) {
+    nll <- sapply(c(TRUE, FALSE), function(pen)
+      suppressWarnings(LBSPRfit(p, len, Control = list(modtype = mod),
+                                pen = pen, verbose = FALSE))@NLL)
+    expect_false(isTRUE(all.equal(nll[1], nll[2])), info = mod)
+  }
+})

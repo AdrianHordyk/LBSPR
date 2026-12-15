@@ -27,7 +27,7 @@ The Control options are:
  \item{\code{ngtg}}{Number of groups for the GTG model. Default is 13}
  \item{\code{P}}{Proportion of survival of initial cohort for maximum age for Age-Structured model. Default is 0.01}
  \item{\code{Nage}}{Number of pseudo-age classes in the Age Structured model. Default is 101}
- \item{\code{maxFM}}{Maximum value for F/M. Estimated values higher than this are trunctated to \code{maxFM}. Default is 4}
+ \item{\code{maxFM}}{Maximum value of F/M used when calculating and plotting the yield and SPR curves. Estimates of F/M are not limited to this value. Default is 4}
 }
 }
 \examples{
