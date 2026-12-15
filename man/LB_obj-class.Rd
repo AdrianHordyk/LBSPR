@@ -40,10 +40,10 @@ An S4 class containing all parameters for the LBSPR model
 
 \item{\code{SPRatsize}}{A vector of cumulative SPR at length (currently only works for GTG model)}
 
+\item{\code{Select}}{Selectivities - gear, MLL, and realized (with discard mortality)}
+
 \item{\code{fitLog}}{A vector of error codes, one for each fit. 0: fit is okay; 1: Hessian not positive definite, so variances are unreliable; 2: estimated SL50 is more than 0.85 Linf; 3: estimated F/M is greater than 5; 4: both 2 and 3; 5: the optimizer did not converge}
 
 \item{\code{Control}}{A list of the control options used in the model (see \code{\link{LBSPRsim}}). Used by \code{\link{calcCurves}}}
-
-\item{\code{Select}}{Selectivities - gear, MLL, and realized (with discard mortality)}
 }}
 
