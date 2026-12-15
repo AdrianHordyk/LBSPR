@@ -16,7 +16,7 @@
 #' @importFrom RColorBrewer brewer.pal
 #' @export
 plotMat <- function(LB_obj=NULL, size.axtex=12, size.title=14, size.leg=12, useSmooth=TRUE, Title=NULL) {
-  if (class(LB_obj) != "LB_obj" & class(LB_obj) != "LB_pars") stop("LB_obj must be of class 'LB_obj' or class 'LB_pars'", call. = FALSE)
+  if (!inherits(LB_obj, "LB_obj") & !inherits(LB_obj, "LB_pars")) stop("LB_obj must be of class 'LB_obj' or class 'LB_pars'", call. = FALSE)
 
   if ("LMids" %in% slotNames(LB_obj)) Lens <- seq(from=LB_obj@LMids[1], to=LB_obj@LMids[length(LB_obj@LMids)], by=1)
   if (!("LMids" %in% slotNames(LB_obj))) Lens <- seq(from=0, to=LB_obj@Linf, by=1)
@@ -40,8 +40,8 @@ plotMat <- function(LB_obj=NULL, size.axtex=12, size.title=14, size.leg=12, useS
 	legend.text=element_text(size=size.leg),
 	legend.title=element_text(size=size.leg))
 
-  if (class(LB_obj) == "LB_obj") {
-    if (length(LB_obj@Ests)>0 & (class(LB_obj@Years) != "numeric" & class(LB_obj@Years) != "integer")) {
+  if (inherits(LB_obj, "LB_obj")) {
+    if (length(LB_obj@Ests)>0 & (!is.numeric(LB_obj@Years))) {
       warning("Years must be numeric values", call. = FALSE)
 	  message("Attempting to convert to numeric values")
       LB_obj@Years <-  gsub("X", "", LB_obj@Years)
@@ -100,6 +100,6 @@ plotMat <- function(LB_obj=NULL, size.axtex=12, size.title=14, size.leg=12, useS
       )
     }
   }
-  if (!(is.null(Title)) & class(Title)=="character")  mplot <- mplot + ggtitle(Title)
+  if (!(is.null(Title)) & is.character(Title))  mplot <- mplot + ggtitle(Title)
   mplot
 }

@@ -22,8 +22,8 @@
 #'
 #' @export
 LBSPRopt <- function(trypars, yr=1, LB_pars=NULL, LB_lengths=NULL,  Control=list(), pen=TRUE) {
-  if (class(LB_pars) != "LB_pars") stop("LB_pars must be of class 'LB_pars'. Use: new('LB_pars')", call. = FALSE)
-  if (class(LB_lengths) != "LB_lengths") stop("LB_lengths must be of class 'LB_lengths'. Use: new('LB_lengths')", call. = FALSE)
+  if (!inherits(LB_pars, "LB_pars")) stop("LB_pars must be of class 'LB_pars'. Use: new('LB_pars')", call. = FALSE)
+  if (!inherits(LB_lengths, "LB_lengths")) stop("LB_lengths must be of class 'LB_lengths'. Use: new('LB_lengths')", call. = FALSE)
 
   LB_pars@SL50 <- exp(trypars)[1] * LB_pars@Linf
   LB_pars@SL95 <- LB_pars@SL50 + (exp(trypars)[2]* LB_pars@Linf)

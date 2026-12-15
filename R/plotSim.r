@@ -39,7 +39,7 @@ plotSim <- function(LB_obj=NULL, type=c("all", "len.freq", "growth", "maturity.s
   lf.type=c("catch", "pop"), growth.type=c("LAA", "WAA"), y.type=c("SPR", "SSB", "Yield", "YPR"), x.type=c("FM", "SSB", "SPR"),
   perRec=FALSE, inc.SPR=TRUE,
   Cols=NULL, size.axtex=12, size.title=14, size.SPR=4, size.leg=12, inc.pts=TRUE, size.pt=4) {
-  if (class(LB_obj) != "LB_obj") stop("LB_obj must be of class 'LB_obj'. Use: LBSPRsim", call. = FALSE)
+  if (!inherits(LB_obj, "LB_obj")) stop("LB_obj must be of class 'LB_obj'. Use: LBSPRsim", call. = FALSE)
   type <- match.arg(type, several.ok=TRUE)
   growth.type <- match.arg(growth.type)
   lf.type <- match.arg(lf.type)

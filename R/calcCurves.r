@@ -7,11 +7,11 @@
 #' @author A. Hordyk
 #' @export
 calcCurves <- function(LB_obj) {
-  if (class(LB_obj) != "LB_obj" & class(LB_obj) != "LB_pars") 
+  if (!inherits(LB_obj, "LB_obj") & !inherits(LB_obj, "LB_pars")) 
     stop("LB_obj must be of class 'LB_obj' or class 'LB_pars'", call. = FALSE)
   LB_obj@SPR <- numeric()
-  if (class(LB_obj) == "LB_pars") maxFM <- 4 
-  if (class(LB_obj) == "LB_obj") maxFM <- LB_obj@maxFM
+  if (inherits(LB_obj, "LB_pars")) maxFM <- 4 
+  if (inherits(LB_obj, "LB_obj")) maxFM <- LB_obj@maxFM
 
   FMVec <- seq(from=0, to=maxFM, by=0.05) 
   nsim <- length(FMVec)

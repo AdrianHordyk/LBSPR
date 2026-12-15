@@ -22,7 +22,7 @@
 plotSPRCirc <- function(LB_obj=NULL, SPRTarg=0.4, SPRLim=0.2, useSmooth=TRUE,
   Title=FALSE, Leg=TRUE, limcol="#ff1919", targcol="#f2ff02", abtgcol="#32ff36",
   labcol=NULL, bgcol="#FAFAFA", labcex=2, texcex=1.3) {
-  if (class(LB_obj) != "LB_obj") stop("LB_obj must be of class 'LB_obj'. Use LBSPRfit", call. = FALSE)
+  if (!inherits(LB_obj, "LB_obj")) stop("LB_obj must be of class 'LB_obj'. Use LBSPRfit", call. = FALSE)
 
   par(mfrow=c(1,1), mar=c(1,2,3,2), oma=c(1,1,1,1))
   maxX <- 40
@@ -77,7 +77,7 @@ plotSPRCirc <- function(LB_obj=NULL, SPRTarg=0.4, SPRLim=0.2, useSmooth=TRUE,
   # if (rndspr <= SPRTarg*100 & rndspr > SPRLim*100) textcol <- targcol
   # if (rndspr > SPRTarg*100)  textcol <- abtgcol
   textcol <- 'black'
-  if (class(labcol) == "character") textcol <- labcol
+  if (is.character(labcol)) textcol <- labcol
   radialtext(paste0(round(spr,2)*100, "%"),
              center=c(x,x), start=x-0.2, middle=1, end=NA, deg=ang,  expand=0, stretch=1,
              nice=TRUE, cex=labcex, xpd=NA, col=textcol)

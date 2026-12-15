@@ -1,7 +1,6 @@
 # Length-Based Spawning Potential Ratio (LBSPR)
-[![Build Status](https://travis-ci.org/AdrianHordyk/LBSPR.svg?branch=master)](https://travis-ci.org/AdrianHordyk/LBSPR)
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/github/AdrianHordyk/LBSPR?branch=master&svg=true)](https://ci.appveyor.com/project/AdrianHordyk/LBSPR)
-[![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/LBSPR)](http://cran.r-project.org/package=LBSPR)
+[![R-CMD-check](https://github.com/AdrianHordyk/LBSPR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/AdrianHordyk/LBSPR/actions/workflows/R-CMD-check.yaml)
+[![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/LBSPR)](https://cran.r-project.org/package=LBSPR)
 
 The LBSPR package contains functions to run the Length-Based Spawning Potential Ratio (LBSPR) method. The LBSPR package can be used in two ways: 1) simulating the expected length composition, growth curve, and SPR and yield curves using the LBSPR model and 2) fitting to empirical length data to provide an estimate of the spawning potential ratio (SPR). 
 

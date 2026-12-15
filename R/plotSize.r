@@ -20,9 +20,9 @@ plotSize <- function(LB_obj=NULL, size.axtex=12, size.title=14, Title=NULL,
                      warn.size=0.8) {
 
   scales <- match.arg(scales)
-  if (class(LB_obj) != "LB_obj" & class(LB_obj) != "LB_lengths") stop("Require LB_lengths or LB_obj object", call. = FALSE)
+  if (!inherits(LB_obj, "LB_obj") & !inherits(LB_obj, "LB_lengths")) stop("Require LB_lengths or LB_obj object", call. = FALSE)
   scales <- match.arg(scales)
-  if (class(LB_obj@Years) != "numeric" & class(LB_obj@Years) != "integer") {
+  if (!is.numeric(LB_obj@Years)) {
     warning("Years must be numeric values", call. = FALSE)
     message("Attempting to convert to numeric values")
     LB_obj@Years <-  gsub("X", "", LB_obj@Years)
@@ -57,7 +57,7 @@ plotSize <- function(LB_obj=NULL, size.axtex=12, size.title=14, Title=NULL,
           axis.title=element_text(size=size.title,face="bold"),
           plot.title = element_text(lineheight=.8, face="bold"))
 
-  if (!(is.null(Title)) & class(Title)=="character") bplot <- bplot + ggtitle(Title)
+  if (!(is.null(Title)) & is.character(Title)) bplot <- bplot + ggtitle(Title)
 
   chk <- ("pLCatch" %in% slotNames(LB_obj))
   chk2 <- FALSE

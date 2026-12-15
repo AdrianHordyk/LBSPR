@@ -15,6 +15,10 @@
 - `LB_lengths`, `LBSPRfit()`, `plotEsts()`, `plotMat()` and `plotSize()` no longer change the global `warn` option (they previously set it to 1)
 - `plotSize()`, `plotMat()`, `plotSim()` and `plotCurves()` use `linewidth` instead of the deprecated `size` for lines. Requires ggplot2 3.4.0 or later
 
+## Minor Changes
+- Class checks use `inherits()`, `is.numeric()` and `is.character()` instead of comparing `class()` to a string, which fails for objects with more than one class
+- Added a testthat test suite
+
 # LBSPR 0.1.9
 
 ## Minor Changes

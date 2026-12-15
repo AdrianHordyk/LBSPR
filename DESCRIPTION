@@ -28,8 +28,10 @@ RoxygenNote: 7.1.2
 Encoding: UTF-8
 LinkingTo: Rcpp
 Suggests: colorspace,
+  testthat (>= 3.0.0),
   knitr,
   scales,
   shinyBS,
   rmarkdown
 VignetteBuilder: knitr
+Config/testthat/edition: 3

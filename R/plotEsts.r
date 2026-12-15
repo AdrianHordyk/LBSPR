@@ -18,11 +18,11 @@
 #' @export
 plotEsts <- function(LB_obj=NULL, pars=c("Sel", "FM", "SPR"), Lwd=2.5, ptCex=1.25,
   axCex=1.45, labCex=1.55, doSmooth=TRUE, incL50=FALSE, CIcol="darkgray", L50col="gray") {
-  if (class(LB_obj) != "LB_obj") stop("LB_obj must be of class 'LB_obj'. Use LBSPRfit", call. = FALSE)
+  if (!inherits(LB_obj, "LB_obj")) stop("LB_obj must be of class 'LB_obj'. Use LBSPRfit", call. = FALSE)
   if (length(LB_obj@Ests) < 1) stop("No estimates found. Use LBSPRfit", call. = FALSE)
   pars <- match.arg(pars, several.ok=TRUE)
   rawEsts <- data.frame(SL50=LB_obj@SL50, SL95=LB_obj@SL95, FM=LB_obj@FM, SPR=LB_obj@SPR)
-  if (class(LB_obj@Years) != "numeric" & class(LB_obj@Years) != "integer") {
+  if (!is.numeric(LB_obj@Years)) {
     warning("Years must be numeric values", call. = FALSE)
 	message("Attempting to convert to numeric values")
     LB_obj@Years <-  gsub("X", "", LB_obj@Years)

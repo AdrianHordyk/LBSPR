@@ -27,8 +27,8 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
   pen=TRUE, useCPP=TRUE, verbose=TRUE) {
   if (verbose) message(yr)
 
-  if (class(LB_pars) != "LB_pars") stop("LB_pars must be of class 'LB_pars'. Use: new('LB_pars')", call. = FALSE)
-  if (class(LB_lengths) != "LB_lengths") stop("LB_lengths must be of class 'LB_lengths'. Use: new('LB_lengths')", call. = FALSE)
+  if (!inherits(LB_pars, "LB_pars")) stop("LB_pars must be of class 'LB_pars'. Use: new('LB_pars')", call. = FALSE)
+  if (!inherits(LB_lengths, "LB_lengths")) stop("LB_lengths must be of class 'LB_lengths'. Use: new('LB_lengths')", call. = FALSE)
   if (yr > LB_lengths@NYears) stop("yr greater than LBSPR_obj@NYears", call. = FALSE)
 
   SingYear <- LB_lengths
@@ -157,7 +157,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
 	        class(opt) <- "try-error"
 	    }
 
-	    if (class(opt) == "try-error") { # optim crashed - try without hessian
+	    if (inherits(opt, "try-error")) { # optim crashed - try without hessian
 	      opt <- try(optim(Start, LBSPR_NLLabsel, x=x, P=P, LMids=LMids, LBins=LBins, LDat=LDat, MK=LB_pars@MK,
 	                       Linf=LB_pars@Linf, FecB=LB_pars@FecB, L50=LB_pars@L50, L95=LB_pars@L95, maxsd=maxsd,
 	                       CVLinf=LB_pars@CVLinf, Nage=Nage,

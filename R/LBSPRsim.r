@@ -33,7 +33,7 @@
 #'
 #' @export
 LBSPRsim <- function(LB_pars=NULL, Control=list(), verbose=TRUE) {
-  # if (class(LB_pars) != "LB_pars") stop("LB_pars must be of class 'LB_pars'. Use: new('LB_pars')")
+  # if (!inherits(LB_pars, "LB_pars")) stop("LB_pars must be of class 'LB_pars'. Use: new('LB_pars')")
   if (length(LB_pars@SPR)>0) {
     if (LB_pars@SPR > 1 | LB_pars@SPR < 0) stop("SPR must be between 0 and 1", call. = FALSE)
     if (length(LB_pars@FM) >0) message("Both SPR and F/M have been specified. Using SPR and ignoring F/M")

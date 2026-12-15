@@ -22,8 +22,8 @@ plotTarg <- function(LB_pars=NULL, LB_lengths=NULL, yr=1, Cols=NULL, title=NULL,
                      targtext=TRUE,
                      size.axtex=12, size.title=14,
                      scales=c("fixed", "free_x", "free_y", "free")) {
-  if (class(LB_pars) != "LB_pars") stop("LB_pars must be of class 'LB_pars' Use: new('LB_lengths')", call. = FALSE)
-  if (class(LB_lengths) != "LB_lengths") stop("LB_lengths must be of class 'LB_lengths'. Use: new('LB_lengths')", call. = FALSE)
+  if (!inherits(LB_pars, "LB_pars")) stop("LB_pars must be of class 'LB_pars' Use: new('LB_lengths')", call. = FALSE)
+  if (!inherits(LB_lengths, "LB_lengths")) stop("LB_lengths must be of class 'LB_lengths'. Use: new('LB_lengths')", call. = FALSE)
 
   if (length(LB_pars@SPR) < 1) stop("Must supply SPR target (LB_pars@SPR)", call. = FALSE)
   if (length(LB_pars@SL50) < 1) stop("Must supply SL50 (LB_pars@SL50)", call. = FALSE)

@@ -17,7 +17,7 @@
 plotCurves <- function(LB_obj, X=c("FM", "SSB", "SPR"), 
   Y=c("SPR", "SSB", "Yield"), size.axtex=12, size.title=14, size.leg=12,
   size.pt=4, inc.pts=TRUE) {
-  if (class(LB_obj) != "LB_obj") stop("LB_obj must be of class 'LB_obj'", call. = FALSE)  
+  if (!inherits(LB_obj, "LB_obj")) stop("LB_obj must be of class 'LB_obj'", call. = FALSE)  
   X <- match.arg(X)
   Y <- match.arg(Y, choices=c("SPR", "SSB", "Yield", "YPR", "Rec"), several.ok=TRUE)
   if (all(X == Y)) stop("X is identical to Y", call. = FALSE)

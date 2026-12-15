@@ -4,12 +4,9 @@
 README.MD
 .Rhistory
 ^.*\.git
-## Ignore travis config file
-^\.travis\.yml$
-^appveyor\.yml$
 docs
 cran-comments.md
-NEWS.md
 ^CRAN-RELEASE$
 ^\.positai$
 ^\.claude$
+^\.github$

@@ -33,8 +33,8 @@
 #' @export
 LBSPRfit <- function(LB_pars=NULL, LB_lengths=NULL, yrs=NA, Control=list(), pen=TRUE, verbose=TRUE, useCPP=TRUE, ...) {
 
-  if (class(LB_pars) != "LB_pars") stop("LB_pars must be of class 'LB_pars'. Use: new('LB_pars')", call. = FALSE)
-  if (class(LB_lengths) != "LB_lengths") stop("LB_lengths must be of class 'LB_lengths'. Use: new('LB_lengths')", call. = FALSE)
+  if (!inherits(LB_pars, "LB_pars")) stop("LB_pars must be of class 'LB_pars'. Use: new('LB_pars')", call. = FALSE)
+  if (!inherits(LB_lengths, "LB_lengths")) stop("LB_lengths must be of class 'LB_lengths'. Use: new('LB_lengths')", call. = FALSE)
 
   # Error Checks
   # if (length(LB_pars@Species) < 1) {
@@ -48,7 +48,7 @@ LBSPRfit <- function(LB_pars=NULL, LB_lengths=NULL, yrs=NA, Control=list(), pen=
   check_LB_pars(LB_pars)
   validObject(LB_pars)
 
-  if (class(LB_lengths@Years) != "numeric" & class(LB_lengths@Years) != "integer") {
+  if (!is.numeric(LB_lengths@Years)) {
     warning("Years must be numeric values", call. = FALSE)
 	message("Attempting to convert to numeric values")
 	LB_lengths@Years <-  gsub("X", "", LB_lengths@Years)
@@ -63,7 +63,7 @@ LBSPRfit <- function(LB_pars=NULL, LB_lengths=NULL, yrs=NA, Control=list(), pen=
     if (is.null(yearNames)) yearNames <- 1:nyrs
 	cols <- 1:nyrs
   } else { # run model on some years
-    if (class(yrs) != "numeric" & class(yrs) != "integer")
+    if (!is.numeric(yrs))
 	  stop("yrs must numeric value indicating column(s), or NA for all", call. = FALSE)
     nyrs <- length(yrs)
     yearNames <- LB_lengths@Years[yrs]

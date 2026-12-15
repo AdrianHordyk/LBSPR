@@ -29,7 +29,7 @@
 #'
 #' @export
 LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) {
-  # if (class(LB_pars) != "LB_pars") stop("LB_pars must be of class 'LB_pars'.
+  # if (!inherits(LB_pars, "LB_pars")) stop("LB_pars must be of class 'LB_pars'.
   #   Use: new('LB_pars')")
 
   # Error Checks
@@ -39,7 +39,7 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
   # }
 
   if (doCheck) check_LB_pars(LB_pars)
-  if (doCheck) if(class(LB_pars) == "LB_pars") validObject(LB_pars)
+  if (doCheck && inherits(LB_pars, "LB_pars") && !inherits(LB_pars, "LB_obj")) validObject(LB_pars)
 
   # Biological Parameters
   Species <- LB_pars@Species
