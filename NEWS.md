@@ -12,7 +12,7 @@
 - `plotTarg()` has a new `Control` argument. Previously the target size composition was always from the GTG model with default settings
 - `plotSim()` scaled the catch incorrectly relative to the unfished population. The fished catch was almost invisible when `BinMin` was greater than 0, and somewhat too high or low otherwise
 - `calcCurves()` now uses the last year, with a message, if the object has estimates for more than one year. Previously the selectivity values of all years were mixed together
-- `LBSPRfit()`: the length classes added below the smallest bin in the data were misaligned if the bins did not start at a multiple of the bin width, which slightly biased the estimates
+- `LBSPRfit()`: the length classes added below the smallest bin in the data were misaligned if the bins did not start at a multiple of the bin width. They now match `LBSPRsim()`. The effect on estimates is negligible
 - `LBSPRfit()`: the number of growth-type-groups is now increased for narrow length bins, as it already was in `LBSPRsim()`
 - `LBSPRfit()` with `modtype="absel"`: the largest length class was ignored when fitting, and `pen=FALSE` had no effect
 - Variance of SL95: the delta-method calculation was missing the factor of 2 on the covariance term (found while answering #19)
