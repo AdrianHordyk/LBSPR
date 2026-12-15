@@ -37,7 +37,9 @@ test_that("BFGS and Nelder-Mead give the same estimates (#20)", {
 })
 
 test_that("known parameters are recovered for different length bins", {
-  bins <- list(c(5, 0, 130), c(5, 32, 132), c(1, 0, 130), c(5, 0, 100))
+  # catch below the smallest bin must be negligible: LBSPRfit() assumes that no
+  # fish were observed in the length classes below the data
+  bins <- list(c(5, 0, 130), c(5, 12, 132), c(1, 0, 130), c(5, 0, 100))
   for (mod in c("GTG", "absel")) {
     for (b in bins) {
       con <- list(modtype = mod)
