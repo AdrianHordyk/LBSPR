@@ -219,6 +219,7 @@ LBSPRfit_ <- function(yr=1, LB_pars=NULL, LB_lengths=NULL, Control=list(),
   LBobj@Yield <- runMod@Yield
   LBobj@YPR <- runMod@YPR
   LBobj@maxFM <- runMod@maxFM
+  LBobj@Control <- runMod@Control
   LBobj@fitLog <- elog
   LBobj
 

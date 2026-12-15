@@ -27,6 +27,7 @@
 #' @return a object of class \code{'LB_obj'}
 #' @author A. Hordyk
 #'
+#' @importFrom methods .hasSlot
 #' @export
 LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) {
   # if (!inherits(LB_pars, "LB_pars")) stop("LB_pars must be of class 'LB_pars'.
@@ -349,6 +350,8 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
   # }
   LBobj <- new("LB_obj", verbose=verbose)
   Slots <- slotNames(LB_pars)
+  # objects saved by earlier versions may not have all slots
+  Slots <- Slots[vapply(Slots, function(X) .hasSlot(LB_pars, X), logical(1))]
   for (X in 1:length(Slots)) slot(LBobj, Slots[X]) <- slot(LB_pars, Slots[X])
   LBobj@SPR <- SPR
   LBobj@Yield <- Yield
@@ -364,6 +367,8 @@ LBSPRsim_ <- function(LB_pars=NULL, Control=list(), verbose=TRUE, doCheck=TRUE) 
                                            c("LMids", "PopUF", "PopF", "VulnUF",
                                              "VulnF"))), 6)
   LBobj@maxFM <- maxFM
+  con$modtype <- modType
+  LBobj@Control <- con
   LBobj@SPRatsize <- SPRatsize
   LBobj@Select <- data.frame(Gear.Select=SelLen2a, MLL=plegal2, Exploit.Select=SelLen2)
   LBobj

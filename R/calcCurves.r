@@ -3,6 +3,8 @@
 #' A function that takes a LB_pars or LB_obj object and returns a data frame of values 
 #' for relative Yield, YPR, SPR, SSB, and Recruitment at different values of F/M  
 #' @param LB_obj An object of class \code{'LB_obj'} or class \code{'LB_pars'} that contains the life history and fishing information
+#' @details The curves are calculated with the control options (for example \code{modtype}) stored in the \code{LB_obj}
+#' object. Default options are used for \code{LB_pars} objects.
 #' @return a dataframe with YPR, Yield, SSB, Rec, and FM
 #' @author A. Hordyk
 #' @export
@@ -10,6 +12,9 @@ calcCurves <- function(LB_obj) {
   if (!inherits(LB_obj, "LB_obj") & !inherits(LB_obj, "LB_pars")) 
     stop("LB_obj must be of class 'LB_obj' or class 'LB_pars'", call. = FALSE)
   LB_obj@SPR <- numeric()
+  # use the same model settings as the simulation or fit
+  Control <- list()
+  if (.hasSlot(LB_obj, "Control")) Control <- LB_obj@Control
   if (inherits(LB_obj, "LB_pars")) maxFM <- 4 
   if (inherits(LB_obj, "LB_obj")) maxFM <- LB_obj@maxFM
 
@@ -18,7 +23,7 @@ calcCurves <- function(LB_obj) {
   
   Vals <- vapply(1:nsim, function(X) {
     LB_obj@FM <- FMVec[X]
-	sim <- LBSPRsim(LB_obj, verbose=FALSE)
+	sim <- LBSPRsim(LB_obj, Control=Control, verbose=FALSE)
     c(SPR=sim@SPR,
     sim@YPR,
     sim@Yield,

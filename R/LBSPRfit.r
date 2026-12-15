@@ -98,6 +98,11 @@ LBSPRfit <- function(LB_pars=NULL, LB_lengths=NULL, yrs=NA, Control=list(), pen=
   colnames(LBobj@Vars) <- c("SL50", "SL95", "FM", "SPR")
   LBobj@pLCatch <- do.call(cbind, lapply(runMods, slot, "pLCatch"))
   LBobj@maxFM <- unlist(lapply(runMods, slot, "maxFM"))[1]
+  # model settings and length bins are the same for all years
+  LBobj@Control <- runMods[[1]]@Control
+  LBobj@BinMin <- runMods[[1]]@BinMin
+  LBobj@BinMax <- runMods[[1]]@BinMax
+  LBobj@BinWidth <- runMods[[1]]@BinWidth
 
   DF <- data.frame(SL50=LBobj@SL50, SL95=LBobj@SL95, FM=LBobj@FM, SPR=LBobj@SPR)
   if (nrow(DF) == 1) LBobj@Ests <- as.matrix(DF)

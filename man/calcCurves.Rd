@@ -16,6 +16,10 @@ a dataframe with YPR, Yield, SSB, Rec, and FM
 A function that takes a LB_pars or LB_obj object and returns a data frame of values 
 for relative Yield, YPR, SPR, SSB, and Recruitment at different values of F/M
 }
+\details{
+The curves are calculated with the control options (for example \code{modtype}) stored in the \code{LB_obj}
+object. Default options are used for \code{LB_pars} objects.
+}
 \author{
 A. Hordyk
 }
