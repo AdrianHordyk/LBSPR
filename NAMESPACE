@@ -23,64 +23,78 @@ exportClasses(LB_lengths)
 exportClasses(LB_obj)
 exportClasses(LB_pars)
 importFrom(RColorBrewer,brewer.pal)
-importFrom(Rcpp,evalCpp)
-importFrom(Rcpp,sourceCpp)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,annotate)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,facet_wrap)
-importFrom(ggplot2,geom_bar)
-importFrom(ggplot2,geom_line)
-importFrom(ggplot2,geom_point)
-importFrom(ggplot2,geom_text)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,ggtitle)
-importFrom(ggplot2,guide_legend)
-importFrom(ggplot2,guides)
-importFrom(ggplot2,scale_alpha_manual)
-importFrom(ggplot2,scale_color_manual)
-importFrom(ggplot2,scale_fill_discrete)
-importFrom(ggplot2,scale_fill_manual)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_bw)
-importFrom(ggplot2,xlab)
-importFrom(ggplot2,ylab)
+importFrom(Rcpp,
+  evalCpp,
+  sourceCpp
+)
+importFrom(ggplot2,
+  aes,
+  annotate,
+  element_text,
+  facet_wrap,
+  geom_bar,
+  geom_line,
+  geom_point,
+  geom_text,
+  ggplot,
+  ggtitle,
+  guide_legend,
+  guides,
+  scale_alpha_manual,
+  scale_color_manual,
+  scale_fill_discrete,
+  scale_fill_manual,
+  theme,
+  theme_bw,
+  xlab,
+  ylab
+)
 importFrom(grDevices,colorRampPalette)
-importFrom(graphics,abline)
-importFrom(graphics,axis)
-importFrom(graphics,hist)
-importFrom(graphics,legend)
-importFrom(graphics,lines)
-importFrom(graphics,mtext)
-importFrom(graphics,par)
-importFrom(graphics,plot)
-importFrom(graphics,points)
-importFrom(graphics,text)
+importFrom(graphics,
+  abline,
+  axis,
+  hist,
+  legend,
+  lines,
+  mtext,
+  par,
+  plot,
+  points,
+  text
+)
 importFrom(gridExtra,arrangeGrob)
-importFrom(methods,"slot<-")
-importFrom(methods,.hasSlot)
-importFrom(methods,new)
-importFrom(methods,slot)
-importFrom(methods,slotNames)
-importFrom(methods,validObject)
-importFrom(plotrix,draw.circle)
-importFrom(plotrix,draw.ellipse)
-importFrom(plotrix,draw.radial.line)
-importFrom(plotrix,plotCI)
-importFrom(plotrix,radialtext)
-importFrom(stats,dbeta)
-importFrom(stats,dnorm)
-importFrom(stats,median)
-importFrom(stats,nlminb)
-importFrom(stats,optim)
-importFrom(stats,optimise)
-importFrom(stats,optimize)
-importFrom(stats,pnorm)
-importFrom(stats,quantile)
-importFrom(stats,runif)
+importFrom(methods,
+  "slot<-",
+  .hasSlot,
+  new,
+  slot,
+  slotNames,
+  validObject
+)
+importFrom(plotrix,
+  draw.circle,
+  draw.ellipse,
+  draw.radial.line,
+  plotCI,
+  radialtext
+)
+importFrom(stats,
+  dbeta,
+  dnorm,
+  median,
+  nlminb,
+  optim,
+  optimise,
+  optimize,
+  pnorm,
+  quantile,
+  runif
+)
 importFrom(tidyr,gather)
-importFrom(utils,flush.console)
-importFrom(utils,install.packages)
-importFrom(utils,installed.packages)
-importFrom(utils,read.csv)
+importFrom(utils,
+  flush.console,
+  install.packages,
+  installed.packages,
+  read.csv
+)
 useDynLib(LBSPR)
